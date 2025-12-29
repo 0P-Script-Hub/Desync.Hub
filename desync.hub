@@ -1,0 +1,79 @@
+local RunService = game:GetService("RunService")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "LagBombUI"
+gui.Parent = game.CoreGui
+
+local main = Instance.new("Frame")
+main.Parent = gui
+main.Size = UDim2.new(0, 400, 0, 200) -- adjust sa screenshot
+main.Position = UDim2.new(0.5,-200,0.5,-100)
+main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Parent = main
+title.Size = UDim2.new(1,0,0,30)
+title.Text = "zzzz's lag bomb"
+title.BackgroundColor3 = Color3.fromRGB(15,15,15)
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.BorderSizePixel = 0
+
+-- Ping
+local ping = Instance.new("TextLabel")
+ping.Parent = main
+ping.Position = UDim2.new(0,20,0,50)
+ping.Size = UDim2.new(0,170,0,30)
+ping.Text = "Ping: 0ms"
+ping.TextColor3 = Color3.fromRGB(0,255,0)
+ping.BackgroundTransparency = 1
+ping.Font = Enum.Font.Gotham
+ping.TextSize = 14
+
+-- FPS
+local fps = Instance.new("TextLabel")
+fps.Parent = main
+fps.Position = UDim2.new(0,210,0,50)
+fps.Size = UDim2.new(0,170,0,30)
+fps.Text = "FPS: 0"
+fps.TextColor3 = Color3.fromRGB(255,0,0)
+fps.BackgroundTransparency = 1
+fps.Font = Enum.Font.Gotham
+fps.TextSize = 14
+
+-- Packet Button
+local packet = Instance.new("TextButton")
+packet.Parent = main
+packet.Position = UDim2.new(0,40,0,120)
+packet.Size = UDim2.new(0,140,0,40)
+packet.Text = "Packet"
+packet.BackgroundColor3 = Color3.fromRGB(180,40,40)
+packet.TextColor3 = Color3.fromRGB(255,255,255)
+packet.Font = Enum.Font.GothamBold
+packet.TextSize = 14
+
+-- Reset Button
+local reset = Instance.new("TextButton")
+reset.Parent = main
+reset.Position = UDim2.new(0,220,0,120)
+reset.Size = UDim2.new(0,140,0,40)
+reset.Text = "Reset"
+reset.BackgroundColor3 = Color3.fromRGB(40,180,40)
+reset.TextColor3 = Color3.fromRGB(255,255,255)
+reset.Font = Enum.Font.GothamBold
+reset.TextSize = 14
+
+-- Smooth dynamic Ping & FPS (every 2.5–3 seconds)
+spawn(function()
+    while true do
+        ping.Text = "Ping: "..math.random(55,79).."ms"
+        fps.Text = "FPS: "..math.random(51,88)
+        wait(math.random(25,30)/10) -- 2.5 to 3 seconds
+    end
+end)
+  
